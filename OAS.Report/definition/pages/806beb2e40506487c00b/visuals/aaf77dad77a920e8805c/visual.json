@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "aaf77dad77a920e8805c",
+  "position": {
+    "x": 18.571428571428573,
+    "y": 1591.4285714285716,
+    "z": 23000,
+    "height": 407.14285714285717,
+    "width": 1232.8571428571429,
+    "tabOrder": 23000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSede"
+                    }
+                  },
+                  "Property": "Sede"
+                }
+              },
+              "queryRef": "DimSede.Sede",
+              "nativeQueryRef": "Sede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Facultad"
+                }
+              },
+              "queryRef": "EjeClases.Facultad",
+              "nativeQueryRef": "Facultad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Carrera"
+                }
+              },
+              "queryRef": "EjeClases.Carrera",
+              "nativeQueryRef": "Carrera"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Semana"
+                }
+              },
+              "queryRef": "EjeClases.Semana",
+              "nativeQueryRef": "Semana"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Nombre del curso"
+                }
+              },
+              "queryRef": "EjeClases.Nombre del curso",
+              "nativeQueryRef": "Nombre del curso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Nombre del docente"
+                }
+              },
+              "queryRef": "EjeClases.Nombre del docente",
+              "nativeQueryRef": "Nombre del docente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Marcación en Portal"
+                }
+              },
+              "queryRef": "EjeClases.Marcación en Portal",
+              "nativeQueryRef": "Marcación en Portal"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Puntualidad de Marcación"
+                }
+              },
+              "queryRef": "EjeClases.Puntualidad de Marcación",
+              "nativeQueryRef": "Puntualidad de Marcación"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Asistencia"
+                }
+              },
+              "queryRef": "EjeClases.Asistencia",
+              "nativeQueryRef": "Asistencia"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Conexión"
+                }
+              },
+              "queryRef": "EjeClases.Conexión",
+              "nativeQueryRef": "Conexión"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Registro asistencia de estudiantes"
+                }
+              },
+              "queryRef": "EjeClases.Registro asistencia de estudiantes",
+              "nativeQueryRef": "Registro asistencia de estudiantes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Clase reprogramada"
+                }
+              },
+              "queryRef": "EjeClases.Clase reprogramada",
+              "nativeQueryRef": "Clase reprogramada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "EjeClases"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "EjeClases.Estado",
+              "nativeQueryRef": "Estado"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

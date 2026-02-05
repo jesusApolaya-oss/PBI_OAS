@@ -1,0 +1,302 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7cfdfc6b4863bed0db06",
+  "position": {
+    "x": 18.333333333333336,
+    "y": 1126.6666666666667,
+    "z": 8000,
+    "height": 311.66666666666669,
+    "width": 1230,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSede"
+                    }
+                  },
+                  "Property": "Sede"
+                }
+              },
+              "queryRef": "DimSede.Sede",
+              "nativeQueryRef": "Sede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Facultad"
+                }
+              },
+              "queryRef": "RepFeriados.Facultad",
+              "nativeQueryRef": "Facultad"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Carrera"
+                }
+              },
+              "queryRef": "RepFeriados.Carrera",
+              "nativeQueryRef": "Carrera"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Nombre del Curso"
+                }
+              },
+              "queryRef": "RepFeriados.Nombre del Curso",
+              "nativeQueryRef": "Nombre del Curso"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Estado"
+                }
+              },
+              "queryRef": "RepFeriados.Estado",
+              "nativeQueryRef": "Estado"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Nombre del docente"
+                }
+              },
+              "queryRef": "RepFeriados.Nombre del docente",
+              "nativeQueryRef": "Nombre del docente"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "CURSO"
+                }
+              },
+              "queryRef": "RepFeriados.CURSO",
+              "nativeQueryRef": "CURSO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Clase ejecutada"
+                }
+              },
+              "queryRef": "RepFeriados.Clase ejecutada",
+              "nativeQueryRef": "Clase ejecutada"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Lista cruzada/Nrc"
+                }
+              },
+              "queryRef": "RepFeriados.Lista cruzada/Nrc",
+              "nativeQueryRef": "Lista cruzada/Nrc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RepFeriados"
+                    }
+                  },
+                  "Property": "Modalidad de curso"
+                }
+              },
+              "queryRef": "RepFeriados.Modalidad de curso",
+              "nativeQueryRef": "Modalidad de curso"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "RepFeriados"
+                                        }
+                                      },
+                                      "Property": "Estado"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Vencida'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E74C3C'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "RepFeriados"
+                                        }
+                                      },
+                                      "Property": "Estado"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'Conforme'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#2ACF56'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "RepFeriados"
+                                        }
+                                      },
+                                      "Property": "Estado"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'A tiempo'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#EFB63D'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "RepFeriados.Estado"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

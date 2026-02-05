@@ -1,0 +1,283 @@
+table RepFeriados
+	lineageTag: cb3f5a69-9d13-491b-89e4-ea27da8d0590
+
+	column INICIO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 745291bb-05b8-4458-be32-3cddbb67c6df
+		summarizeBy: none
+		sourceColumn: INICIO
+
+		variation Variación
+			isDefault
+			relationship: fb45d419-f28b-472c-a8aa-8246cb983bc3
+			defaultHierarchy: LocalDateTable_a38e5e3d-0825-41cc-abff-f885dc87762e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column AULA
+		dataType: string
+		lineageTag: 58d4d04e-c909-41f4-a1bf-3fbfe488c2bd
+		summarizeBy: none
+		sourceColumn: AULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD. DOCENTE'
+		dataType: string
+		lineageTag: b11d8053-23d2-44ae-8de1-4fb7471af186
+		summarizeBy: none
+		sourceColumn: COD. DOCENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURSO
+		dataType: string
+		lineageTag: 1beb7db4-2d9e-4103-a304-a27dd121c15e
+		summarizeBy: none
+		sourceColumn: CURSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column N°
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a800b82-8900-4dc8-b2b6-a0a4acaeb670
+		summarizeBy: sum
+		sourceColumn: N°
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciclo
+		dataType: string
+		lineageTag: 1ba75b48-17c8-4598-8b8d-772433e18453
+		summarizeBy: none
+		sourceColumn: Ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campus
+		dataType: string
+		lineageTag: 504ded4c-b63e-44f0-92f4-7ce7829256bc
+		summarizeBy: none
+		sourceColumn: Campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a21c6f6-7e36-4ddf-abc8-0ca82736e41f
+		summarizeBy: sum
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carrera
+		dataType: string
+		lineageTag: 3b7a7703-6532-459a-b291-b5e4e6472eb2
+		summarizeBy: none
+		sourceColumn: Carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facultad
+		dataType: string
+		lineageTag: 677f7365-efc9-4587-a195-7b868da286f7
+		summarizeBy: none
+		sourceColumn: Facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del Curso'
+		dataType: string
+		lineageTag: bfbbe687-9e65-45df-a68f-1b95c5eb6f54
+		summarizeBy: none
+		sourceColumn: Nombre del Curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modalidad de clase'
+		dataType: string
+		lineageTag: cdeb47cb-b4fa-47b1-9fc1-ee5c39d31215
+		summarizeBy: none
+		sourceColumn: Modalidad de clase
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modalidad de curso'
+		dataType: string
+		lineageTag: 6e3b515a-426b-4386-aaa1-99545afdf5a2
+		summarizeBy: none
+		sourceColumn: Modalidad de curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lista cruzada/Nrc'
+		dataType: string
+		lineageTag: 52e4d682-2480-4116-9351-9ebcc1ddfa08
+		summarizeBy: none
+		sourceColumn: Lista cruzada/Nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nrc
+		dataType: int64
+		formatString: 0
+		lineageTag: 83031e9c-00d1-400e-b5f2-6d5ca73e2349
+		summarizeBy: sum
+		sourceColumn: Nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Banner'
+		dataType: string
+		lineageTag: 4ee80829-e133-476c-9d5d-e44af9c37518
+		summarizeBy: none
+		sourceColumn: Código Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Peoplesoft'
+		dataType: string
+		lineageTag: cee3410c-26f5-48b5-a132-0486cc6088ff
+		summarizeBy: none
+		sourceColumn: Código Peoplesoft
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del docente'
+		dataType: string
+		lineageTag: 34f4d61b-f33e-4535-9646-7670800187b3
+		summarizeBy: none
+		sourceColumn: Nombre del docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fa61a742-1e96-4175-98ac-12446e0ebe17
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: b8aecf2c-6363-474d-aa3d-d019082abbac
+			defaultHierarchy: LocalDateTable_fdd03366-9a23-4538-a328-8e3c770b0608.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora
+		dataType: string
+		lineageTag: b8b9a82c-85c6-40d4-83db-3d485c58ad55
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duración programada(Minutos)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80abe32d-b23b-4603-a33c-537af3bf153c
+		summarizeBy: sum
+		sourceColumn: Duración programada(Minutos)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clase ejecutada'
+		dataType: string
+		lineageTag: 81aa8514-c02c-4248-bb40-e29cd8f9951c
+		summarizeBy: none
+		sourceColumn: Clase ejecutada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clase reprogramada'
+		dataType: string
+		lineageTag: a5c923db-d01d-4e83-a540-fdc8e7320950
+		summarizeBy: none
+		sourceColumn: Clase reprogramada
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha de reprogramación'
+		dataType: string
+		lineageTag: 9cd8c76f-8d66-41e4-a71c-dc5e8ddc2e65
+		summarizeBy: none
+		sourceColumn: Fecha de reprogramación
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hora inicio'
+		dataType: string
+		lineageTag: 313daeaf-410d-4291-86bb-cf6eac36626c
+		summarizeBy: none
+		sourceColumn: Hora inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hora Fin'
+		dataType: string
+		lineageTag: bec05585-df6b-44bc-bfa8-ec522d7ac1e7
+		summarizeBy: none
+		sourceColumn: Hora Fin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado de Solicitud'
+		dataType: string
+		lineageTag: 745e92e3-e540-4089-81e3-6fa7c57696d1
+		summarizeBy: none
+		sourceColumn: Estado de Solicitud
+
+		annotation SummarizationSetBy = Automatic
+
+	column Portal/Manual
+		dataType: string
+		lineageTag: 00dc07b1-59cf-4b61-9a9d-cacd17dc63e6
+		summarizeBy: none
+		sourceColumn: Portal/Manual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 3b54c254-8247-4280-97f9-3911836f11a3
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a52e8dc-61bb-4831-9cfc-e9788bdf8080
+		summarizeBy: none
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RepFeriados = m
+		mode: import
+		source =
+				let
+				    Origen = Conex,
+				    #"Reporte de ejecución de clases xlsb_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/" = Origen{[Name="Reporte de ejecución de clases.xlsb",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"Reporte de ejecución de clases xlsb_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"),
+				    Feriados = #"Libro de Excel importado"{[Name="Feriados"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Feriados, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"INICIO", type datetime}, {"AULA", type text}, {"COD. DOCENTE", type text}, {"CURSO", type text}, {"N°", Int64.Type}, {"Ciclo", type text}, {"Campus", type text}, {"Periodo", Int64.Type}, {"Carrera", type text}, {"Facultad", type text}, {"Nombre del Curso", type text}, {"Modalidad de clase", type text}, {"Modalidad de curso", type text}, {"Lista cruzada/Nrc", type text}, {"Nrc", Int64.Type}, {"Código Banner", type text}, {"Código Peoplesoft", type text}, {"Nombre del docente", type text}, {"Fecha", type date}, {"Hora", type text}, {"Duración programada#(lf)(Minutos)", Int64.Type}, {"Clase ejecutada", type text}, {"Clase reprogramada", type text}, {"Fecha de reprogramación", type text}, {"Hora inicio", type text}, {"Hora Fin", type text}, {"Estado de Solicitud", type text}, {"Portal/Manual", type text}, {"Estado", type text}, {"Observación", type text}, {"Correo docente", type text}, {"Correo corporativo", type text}, {"Correo jefe inmediato", type text}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Campus] = "Cajamarca")),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas",{"INICIO", "AULA", "COD. DOCENTE", "CURSO", "N°", "Ciclo", "Campus", "Periodo", "Carrera", "Facultad", "Nombre del Curso", "Modalidad de clase", "Modalidad de curso", "Lista cruzada/Nrc", "Nrc", "Código Banner", "Código Peoplesoft", "Nombre del docente", "Fecha", "Hora", "Duración programada#(lf)(Minutos)", "Clase ejecutada", "Clase reprogramada", "Fecha de reprogramación", "Hora inicio", "Hora Fin", "Estado de Solicitud", "Portal/Manual", "Estado"}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Otras columnas quitadas", {"Campus"}, DimSede, {"Sede"}, "DimSede", JoinKind.LeftOuter),
+				    #"Se expandió DimSede" = Table.ExpandTableColumn(#"Consultas combinadas", "DimSede", {"Id Sede"}, {"Id Sede"})
+				in
+				    #"Se expandió DimSede"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

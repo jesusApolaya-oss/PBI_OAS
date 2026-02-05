@@ -1,0 +1,45 @@
+table DimSede
+	excludeFromModelRefresh
+	lineageTag: aa935e4e-1a82-4b3c-8f62-ea71c9edfd22
+
+	column Sede
+		dataType: string
+		lineageTag: 3f5120e5-0d38-458f-9634-212d01826ac2
+		summarizeBy: none
+		sourceColumn: Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: 209e9daa-1c0e-49ce-a5aa-91be6a0f07a3
+		summarizeBy: none
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSede = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows({
+				        {"Breña"},
+				        {"Cajamarca"},
+				        {"Chorrillos"},
+				        {"Comas"},
+				        {"Los Olivos"},
+				        {"San Juan"},
+				        {"Trujillo"},
+				        {"Ate"},
+				        {"Remoto"}
+				    }, {"Ubicación"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(Source,{{"Ubicación", "Sede"}}),
+				    #"Índice agregado" = Table.AddIndexColumn(#"Columnas con nombre cambiado", "Id Sede", 1, 1, Int64.Type)
+				in
+				    #"Índice agregado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

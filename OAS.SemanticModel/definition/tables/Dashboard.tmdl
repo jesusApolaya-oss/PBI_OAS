@@ -1,0 +1,42 @@
+table Dashboard
+	isHidden
+	lineageTag: 292e9337-e624-465d-ba89-1f1abb56793d
+
+	column nombre
+		isHidden
+		lineageTag: 69cf76dd-a233-498e-a4d7-ff06be3a9eb7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [nombre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column urls
+		isHidden
+		lineageTag: f1649d2f-f3d0-4efa-a0f9-b8df48211268
+		dataCategory: WebUrl
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [urls]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE (
+				    "nombre", STRING,
+				    "urls", STRING,
+				    {
+				        { "Tablero de control de convalidaciones", "https://app.powerbi.com/view?r=eyJrIjoiYmFiNzBkMGQtNDI0MC00NGU1LTliOTktZTQzOTY2NTQ2NDVlIiwidCI6ImFlNTQ0YTU3LWFlY2ItNGJmOS04MjhhLTViNTIwNzMyYjExMCJ9&disablecdnExpiration=1761256363" },
+				        { "Tablero de control de reingresos", "https://app.powerbi.com/view?,r=eyJrIjoiNjNlMzRiYzEtYzJkMi00ZDlkLWJhNDItOWQ4ZjY5M2IyZDQ4IiwidCI6ImFlNTQ0YTU3LWFlY2ItNGJmOS04MjhhLTViNTIwNzMyYjExMCJ9" },
+				        {"DOA","https://app.powerbi.com/view?r=eyJrIjoiOTFiMDgzNzMtYjBiNi00YWM4LWJjZjgtYjJlODgzZGU1ZGRkIiwidCI6ImFlNTQ0YTU3LWFlY2ItNGJmOS04MjhhLTViNTIwNzMyYjExMCJ9&disablecdnExpiration=1747261983"},
+				        {"Booking","https://apps.powerapps.com/play/e/default-ae544a57-aecb-4bf9-828a-5b520732b110/a/8459abc6-3eb0-4a7e-8f27-8dee0deabdf2?tenantId=ae544a57-aecb-4bf9-828a-5b520732b110&hint=b41d8c23-ad22-43ab-8388-102c155b39a6&sourcetime=1733269386455"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 29e1a60a6e674a93a1e12afe49e2048b
+

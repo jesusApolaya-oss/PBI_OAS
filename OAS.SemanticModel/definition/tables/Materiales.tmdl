@@ -1,0 +1,178 @@
+table Materiales
+	lineageTag: a39c37ba-a003-49df-92c8-c6561d2d9e63
+
+	column Campus
+		dataType: string
+		lineageTag: cc296783-83af-47c0-9a12-8dfa9b26efd1
+		summarizeBy: none
+		sourceColumn: Campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciclo
+		dataType: string
+		lineageTag: a9df18b0-7450-4984-818d-b5b7d8553a05
+		summarizeBy: none
+		sourceColumn: Ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: f501f0b0-1b2c-4a42-9ee4-ca082bea7a15
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Código
+		dataType: string
+		lineageTag: dd8275c6-f0ed-4983-9ee8-4f77fbcf98be
+		summarizeBy: none
+		sourceColumn: Código
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cumplimiento
+		dataType: string
+		lineageTag: 45054eb3-c08a-49f5-b789-119ad8f5491d
+		summarizeBy: none
+		sourceColumn: Cumplimiento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Porcentaje
+		dataType: string
+		lineageTag: 09bbaaa7-da9f-4e2b-a3ac-7b87d24892a2
+		summarizeBy: none
+		sourceColumn: Porcentaje
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lectura
+		dataType: string
+		lineageTag: 721a00de-fa89-4ccf-b317-2d4169f75e22
+		summarizeBy: none
+		sourceColumn: Lectura
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actividad
+		dataType: string
+		lineageTag: 2fa8ffba-8e2e-4045-8e62-54296b657ad3
+		summarizeBy: none
+		sourceColumn: Actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Semana / Unidad'
+		dataType: string
+		lineageTag: 792606c6-0e52-4027-870b-a94d693e5db3
+		summarizeBy: none
+		sourceColumn: Semana / Unidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: 286c333d-88b9-49b3-ae9d-19b504731abf
+		summarizeBy: sum
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Módulo
+		dataType: string
+		lineageTag: 44ccc2f5-f438-4a03-a636-9daac6bffe6a
+		summarizeBy: none
+		sourceColumn: Módulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facultad
+		dataType: string
+		lineageTag: c9fcee06-b711-4296-8cfd-b01b14cbc1ca
+		summarizeBy: none
+		sourceColumn: Facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carrera
+		dataType: string
+		lineageTag: 1d4afcce-99a9-434c-8c29-448d845269fd
+		summarizeBy: none
+		sourceColumn: Carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código de curso'
+		dataType: string
+		lineageTag: cc4b3dab-6ae1-4f0b-9cae-c1ee9173fcf3
+		summarizeBy: none
+		sourceColumn: Código de curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del curso'
+		dataType: string
+		lineageTag: 5ffaa2c4-8e08-4c21-9833-d50a1bbf0078
+		summarizeBy: none
+		sourceColumn: Nombre del curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modalidad de curso'
+		dataType: string
+		lineageTag: a2603d68-0956-409e-8e88-15afd5edf806
+		summarizeBy: none
+		sourceColumn: Modalidad de curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nrc
+		dataType: double
+		lineageTag: 956902e4-8b0b-43c0-b817-c8bf9df5965f
+		summarizeBy: sum
+		sourceColumn: Nrc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sección
+		dataType: string
+		lineageTag: db7de842-674d-48e5-a8a7-22288fe16d3c
+		summarizeBy: none
+		sourceColumn: Sección
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: 758aa5cc-0736-4286-9bf5-6a989f160631
+		summarizeBy: none
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Materiales = m
+		mode: import
+		source =
+				let
+				    Origen = Conex,
+				    #"Reporte de materiales parquet_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/" = Origen{[Name="Reporte de materiales.parquet",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"]}[Content],
+				    #"Elemento de Parquet importado" = Parquet.Document(#"Reporte de materiales parquet_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Elemento de Parquet importado",{"Campus", "Ciclo", "Estado", "Código", "Cumplimiento", "Porcentaje", "Lectura", "Actividad", "Semana / Unidad", "Periodo", "Módulo", "Facultad", "Carrera", "Código de curso", "Nombre del curso", "Modalidad de curso", "Nrc", "Sección"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Otras columnas quitadas",{{"Periodo", Int64.Type}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each ([Campus] <> null and [Campus] <> "Virtual" and [Campus] <> "Wa-cad")),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Filas filtradas", {"Campus"}, DimSede, {"Sede"}, "DimSede", JoinKind.LeftOuter),
+				    #"Se expandió DimSede" = Table.ExpandTableColumn(#"Consultas combinadas", "DimSede", {"Id Sede"}, {"Id Sede"})
+				in
+				    #"Se expandió DimSede"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

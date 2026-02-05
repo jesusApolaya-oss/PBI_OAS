@@ -1,0 +1,49 @@
+expression Conex =
+		let
+		    Origen = SharePoint.Files("https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/", [ApiVersion = 15])
+		in
+		    Origen
+	lineageTag: 29deab62-568b-41b3-9653-cc17a123cb53
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression ComGeneral =
+		let
+		    Origen = Conex,
+		    #"Reporte de competencias xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/" = Origen{[Name="Reporte de competencias.xlsx",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Reporte de competencias xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"),
+		    generales_Table = #"Libro de Excel importado"{[Item="generales",Kind="Table"]}[Data],
+		    #"Tipo cambiado" = Table.TransformColumnTypes(generales_Table,{{"SEMESTRE", type text}, {"CLASE", type text}}),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Tipo cambiado",{"COMPETENCIA", "SEMESTRE", "CLASE", "CURSO", "DOCENTE", "COD. DOCENTE", "CARRERA", "FACULTAD", "CAMPUS", "PROMEDIO DE LA COMPETENCIA", "PORCENTAJE AVANCE", "CANTIDAD EVALUADOS", "CANTIDAD PENDIENTES", "TOTAL MATRICULADOS", "CANTIDAD RETIR ADOS", "CANTIDAD INHABILITADOS", "EVIDENCIA", "MOMENTOS DE EVALUACION", "FECHA PRIMERA EVIDENCIA"}),
+		    #"Tipo cambiado con configuración regional" = Table.TransformColumnTypes(#"Otras columnas quitadas", {{"FECHA PRIMERA EVIDENCIA", type datetime}}, "es-PE"),
+		    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado con configuración regional", "TipoCompetencia", each "General")
+		in
+		    #"Personalizada agregada"
+	lineageTag: f06bd952-b975-40ad-b653-7c6c8892a42b
+	queryGroup: Competencias
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression ComEspecifica =
+		let
+		    Origen = Conex,
+		    #"Reporte de competencias xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/" = Origen{[Name="Reporte de competencias.xlsx",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Reporte de competencias xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"),
+		    especificos_Table = #"Libro de Excel importado"{[Item="especificos",Kind="Table"]}[Data],
+		    #"Tipo cambiado" = Table.TransformColumnTypes(especificos_Table,{{"SEMESTRE", type text}, {"CLASE", type text}, {"MODULO", type text}}),
+		    #"Tipo cambiado con configuración regional" = Table.TransformColumnTypes(#"Tipo cambiado", {{"FECHA PRIMERA EVIDENCIA", type datetimezone}}, "es-PE"),
+		    #"Otras columnas quitadas" = Table.SelectColumns(#"Tipo cambiado con configuración regional",{"COMPETENCIA", "SEMESTRE", "CLASE", "MODULO", "CURSO", "DOCENTE", "COD. DOCENTE", "CARRERA", "FACULTAD", "CAMPUS", "PROMEDIO DE LA COMPETENCIA", "PORCENTAJE AVANCE", "CANTIDAD EVALUADOS", "CANTIDAD PENDIENTES", "TOTAL MATRICULADOS", "CANTIDAD RETIR ADOS", "CANTIDAD INHABILITADOS", "EVIDENCIA", "MOMENTOS DE EVALUACION", "FECHA PRIMERA EVIDENCIA"}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Otras columnas quitadas", "TipoCompetencia", each "Especifica")
+		in
+		    #"Personalizada agregada"
+	lineageTag: 588ce2d4-476d-43dc-9785-ee420a6b8d4c
+	queryGroup: Competencias
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

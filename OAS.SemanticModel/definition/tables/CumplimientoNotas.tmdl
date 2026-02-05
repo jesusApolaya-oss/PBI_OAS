@@ -1,0 +1,387 @@
+table CumplimientoNotas
+	lineageTag: 367cdffc-18fc-49ff-868e-2acddbfe8c99
+
+	column SEDE
+		dataType: string
+		lineageTag: eb072fc4-ae86-4804-b2fd-a3a267118855
+		summarizeBy: none
+		sourceColumn: SEDE
+
+		annotation SummarizationSetBy = Automatic
+
+	column PROGRAMA
+		dataType: string
+		lineageTag: b4d67bb5-60f7-46c7-bee6-0495a4898b79
+		summarizeBy: none
+		sourceColumn: PROGRAMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODULO
+		dataType: string
+		lineageTag: ccc401ae-f509-4b28-bffe-ed13ca9b6d3d
+		summarizeBy: none
+		sourceColumn: MODULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE
+		dataType: string
+		lineageTag: a5a4ba2f-cc24-4da2-b63e-3ece00df3441
+		summarizeBy: none
+		sourceColumn: CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CLASE'
+		dataType: string
+		lineageTag: fdc5b65d-b341-4e6e-a5c2-a7fc1bd7bbc4
+		summarizeBy: none
+		sourceColumn: TIPO CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CODIGO CURSO'
+		dataType: string
+		lineageTag: 7ad8691d-480b-4fd5-9882-26e9c9e27f61
+		summarizeBy: none
+		sourceColumn: CODIGO CURSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURSO
+		dataType: string
+		lineageTag: 6d31bd3b-c1da-4d7c-b09c-af12d84f0fc2
+		summarizeBy: none
+		sourceColumn: CURSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CODIGO DOCENTE'
+		dataType: string
+		lineageTag: 3b0cb552-e0ed-4d9e-a302-66de3945e1f9
+		summarizeBy: none
+		sourceColumn: CODIGO DOCENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCENTE
+		dataType: string
+		lineageTag: e59432df-dcdb-4140-bf6c-5eabd19ea453
+		summarizeBy: none
+		sourceColumn: DOCENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARRERA
+		dataType: string
+		lineageTag: 40fd6061-1e66-428e-aa51-419c8066293c
+		summarizeBy: none
+		sourceColumn: CARRERA
+
+		annotation SummarizationSetBy = Automatic
+
+	column EVALUACION
+		dataType: string
+		lineageTag: 334c67c7-0dc0-4054-ac74-548b5985847e
+		summarizeBy: none
+		sourceColumn: EVALUACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUMPLIMIENTO
+		dataType: double
+		lineageTag: 7ebed12e-4172-4e83-b61c-f3fe48796959
+		summarizeBy: sum
+		sourceColumn: CUMPLIMIENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'FECHA LIMITE'
+		dataType: dateTime
+		formatString: d/mm/yyyy
+		lineageTag: 1ce52785-8513-43f5-98cf-40a527451e62
+		summarizeBy: none
+		sourceColumn: FECHA LIMITE
+
+		variation Variación
+			isDefault
+			relationship: 6fb0e834-a0ad-4aad-b952-3aa36f47a692
+			defaultHierarchy: LocalDateTable_12855a5d-2ea8-4e72-b391-255b4dc9fc8f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'ÚLT. MODIFICACION'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 17db6d31-333d-492e-b3a6-a4859ffaacce
+		summarizeBy: none
+		sourceColumn: ÚLT. MODIFICACION
+
+		variation Variación
+			isDefault
+			relationship: 5821215e-2fa7-4821-9347-c58ad449ebd8
+			defaultHierarchy: LocalDateTable_16523ecf-eb37-4c16-a8f5-d2f5d1444e36.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANTIDAD DE NOTAS REGISTRADAS'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7367e128-cbe9-4c3f-b176-7d4941571069
+		summarizeBy: sum
+		sourceColumn: CANTIDAD DE NOTAS REGISTRADAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SEDE FORMATO'
+		dataType: string
+		lineageTag: 1f7a3cee-63e4-4b94-a0b7-452ba34c986d
+		summarizeBy: none
+		sourceColumn: SEDE FORMATO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO = ```
+			
+			IF(
+			    CumplimientoNotas[CUMPLIMIENTO] = 100,
+			    "CUMPLIO",
+			    "PENDIENTE"
+			)
+			
+			```
+		lineageTag: 3133ff36-0321-48ff-87fd-91c1ef5fb596
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column FACULTAD = ```
+			
+			VAR _Carrera =
+			    UPPER(TRIM(CumplimientoNotas[CARRERA]))
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    -- =========================
+			    -- ARQUITECTURA / DISEÑO
+			    -- =========================
+			    _Carrera IN {
+			        "ARQ. Y DISEÑO DE INTERIORES",
+			        "ARQ. Y URBANISMO"
+			    }, "ARQUITECTURA",
+			
+			    -- =========================
+			    -- CIENCIAS
+			    -- =========================
+			    _Carrera IN {
+			        "DPTO. DE CIENCIAS"
+			    }, "CIENCIAS",
+			
+			    -- =========================
+			    -- COMUNICACIONES
+			    -- =========================
+			    _Carrera IN {
+			        "COM. AUDIOVI EN MED. DIGITALES",
+			        "COM. AUDIOV. EN MED. DIGITALES",
+			        "COM. Y PERIODISMO",
+			        "COM. Y PUBLICIDAD",
+			        "COMUNIC. Y MARKETING DIGITAL",
+			        "COM. CORPORATIVA",
+			        "COM. Y DISEÑO GRÁFICO",
+			        "COM. Y DISEÑO GRAFICO",
+			        "COMUNICACIÓN",
+			        "COMUNICACION"
+			    }, "COMUNICACIONES",
+			
+			    -- =========================
+			    -- DERECHO
+			    -- =========================
+			    _Carrera IN {
+			        "DERECHO"
+			    }, "DERECHO",
+			
+			    -- =========================
+			    -- HUMANIDAD
+			    -- =========================
+			    _Carrera IN {
+			        "DPTO. DE HUMANIDADES"
+			    }, "HUMANIDAD",
+			
+			    -- =========================
+			    -- INGENIERIA
+			    -- =========================
+			    _Carrera IN {
+			        "ING. AMBIENTAL",
+			        "ING. CIVIL",
+			        "ING. DE SIST. COMPUTACIONALES",
+			        "ING. EMPRESARIAL",
+			        "ING. INDUSTRIAL",
+			        "ING. DE SISTEMAS Y REDES",
+			        "ING. MECATRÓNICA",
+			        "ING. MECATRONICA",
+			        "ING. AGROINDUSTRIAL",
+			        "ING. DE MINAS",
+			        "ING. DE SOFTWARE",
+			        "ING. ELECTRÓNICA",
+			        "ING. ELECTRONICA",
+			        "ING. GEOLÓGICA",
+			        "ING. GEOLOGICA",
+			        "ING. LOGÍSTICA Y TRANSPORTE",
+			        "DISEÑO INDUSTRIAL",
+			        "ING. LOGISTICA Y TRANSPORTE"
+			    }, "INGENIERIA",
+			
+			    -- =========================
+			    -- NEGOCIOS
+			    -- =========================
+			    _Carrera IN {
+			        "ADM. Y GESTIÓN COMERCIAL",
+			        "ADM. Y GESTION COMERCIAL",
+			        "ADM. Y MARKETING",
+			        "ADM. Y NEGOC. INTERNACIONALES",
+			        "ADM. Y SERVICIOS TURÍSTICOS",
+			        "ADM. Y SERVICIOS TURISTICOS",
+			        "ADMINISTRACIÓN",
+			        "ADMINISTRACION",
+			        "CONTABILIDAD Y FINANZAS",
+			        "ECON. Y NEGOC. INTERNACIONALES",
+			        "ADM. BANCARIA Y FINANCIERA",
+			        "ADM. Y GESTIÓN DEL TAL. HUMANO",
+			        "ADM. Y GESTION DEL TAL. HUMANO",
+			        "ADM. Y GESTIÓN PÚBLICA",
+			        "ADM. Y GESTION PUBLICA",
+			        "GASTRO. Y GES. DE RESTAURANTES",
+			        "ECONOMÍA",
+			        "ECONOMIA"
+			    }, "NEGOCIOS",
+			
+			    -- =========================
+			    -- SALUD
+			    -- =========================
+			    _Carrera IN {
+			        "NUTRICIÓN Y DIETÉTICA",
+			        "NUTRICION Y DIETETICA",
+			        "PSICOLOGÍA",
+			        "PSICOLOGIA",
+			        "ENFERMERÍA",
+			        "ENFERMERIA",
+			        "MEDICINA HUMANA",
+			        "OBSTETRICIA",
+			        "TEC.MED. ESP.TERAPIA FIS.Y REH"
+			    }, "SALUD",
+			
+			    -- =========================
+			    -- EDUCACION (solo aparece en la imagen)
+			    -- =========================
+			    _Carrera IN {
+			        "EDUCACIÓN Y GEST. DEL APREND.",
+			        "EDUCACION Y GEST. DEL APREND."
+			    }, "EDUCACION",
+			
+			    "OTROS"
+			)
+			
+			```
+		lineageTag: 5838120b-8af5-4745-9e3d-2d34c8517bca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modalidad = ```
+			
+			SWITCH(
+			    TRUE(),
+			    CumplimientoNotas[TIPO CLASE] = "PR", "Presencial",
+			    CumplimientoNotas[TIPO CLASE] = "H",  "Hibrido",
+			    "Remoto"
+			)
+			
+			```
+		lineageTag: 4fed997a-1c0b-493c-833c-753890a768b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NRC = ```
+			
+			VALUE(
+			    MID(
+			        CumplimientoNotas[CLASE],
+			        7,
+			        6
+			    )
+			)
+			
+			```
+		dataType: string
+		lineageTag: f86b0348-6cce-4d09-b23f-d060fcebeaa2
+		summarizeBy: none
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Plazo' = ```
+			
+			VAR _Estado = CumplimientoNotas[ESTADO]
+			VAR _Dias =
+			    TODAY() - CumplimientoNotas[FECHA LIMITE]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    -- 🔹 PRIORIDAD MÁXIMA
+			    _Estado = "CUMPLIO", "Completado",
+			
+			    -- 🔹 SIN FECHA LÍMITE
+			    ISBLANK(CumplimientoNotas[FECHA LIMITE]), "SIN FECHA",
+			
+			    -- 🔹 EN PLAZO / VENCIDO
+			    _Dias <= 0, "EN PLAZO",
+			    _Dias <= 3, "VENCIDO (1–3 DÍAS)",
+			    "Vencido (+3 DÍAS)"
+			)
+			
+			```
+		lineageTag: 5de596c9-3def-45ac-9bbe-29ba0aba49dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: 08789e6c-bc18-476d-913b-6b0c1686b6bc
+		summarizeBy: none
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CumplimientoNotas = m
+		mode: import
+		source =
+				let
+				    Origen = Conex,
+				    #"Reporte de Cumplimiento de Notas xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/" = Origen{[Name="Reporte de Cumplimiento de Notas.xlsx",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"Reporte de Cumplimiento de Notas xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/OAS/"),
+				    dataset_Table = #"Libro de Excel importado"{[Item="dataset",Kind="Table"]}[Data],
+				    #"Tipo cambiado" = Table.TransformColumnTypes(dataset_Table,{{"CLASE", type text}}),
+				    #"Tipo cambiado con configuración regional1" = Table.TransformColumnTypes(#"Tipo cambiado", {{"ÚLT. MODIFICACION", type datetimezone}}, "es-PE"),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Tipo cambiado con configuración regional1",{{"FECHA LIMITE", type date}, {"CANTIDAD DE NOTAS REGISTRADAS", Int64.Type}}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Tipo cambiado1", {"SEDE FORMATO"}, DimSede, {"Sede"}, "DimSede", JoinKind.LeftOuter),
+				    #"Se expandió DimSede" = Table.ExpandTableColumn(#"Consultas combinadas", "DimSede", {"Id Sede"}, {"Id Sede"})
+				in
+				    #"Se expandió DimSede"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

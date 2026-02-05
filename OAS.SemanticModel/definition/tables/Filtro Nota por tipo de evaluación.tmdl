@@ -1,0 +1,50 @@
+table 'Filtro Nota por tipo de evaluación'
+	isHidden
+	lineageTag: 5b8bd44a-7411-429a-a0ea-8330d86a5ed4
+
+	column 'Nota por tipo de evaluación'
+		isHidden
+		lineageTag: 8327e254-ec62-4239-b966-08b49a58e90d
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Nota por tipo de evaluación Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Nota por tipo de evaluación Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota por tipo de evaluación Campos'
+		isHidden
+		lineageTag: 729fe58f-3bd4-4951-9bbb-e88edc4953f9
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Nota por tipo de evaluación Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nota por tipo de evaluación Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 242c1204-515d-4b8a-b670-f899cb28538c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Filtro Nota por tipo de evaluación' = calculated
+		mode: import
+		source =
+				{
+				    ("SEDE", NAMEOF('DimSede'[Sede]), 0),
+				    ("EVALUACION", NAMEOF('CumplimientoNotas'[EVALUACION]), 1)
+				}
+
+	annotation PBI_Id = 0916b58594a643688a137bba11b57755
+

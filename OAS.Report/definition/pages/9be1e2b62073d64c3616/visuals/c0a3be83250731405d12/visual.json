@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "c0a3be83250731405d12",
+  "position": {
+    "x": 50,
+    "y": 240,
+    "z": 8000,
+    "height": 840,
+    "width": 1205,
+    "tabOrder": 8000
+  },
+  "visualGroup": {
+    "displayName": "Medida ejecución de clases",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "0b972e01017700128316",
+  "position": {
+    "x": 1090,
+    "y": 164.28571428571431,
+    "z": 6000,
+    "height": 68.571428571428569,
+    "width": 180,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "TipoCompetencia"
+                }
+              },
+              "queryRef": "Competencias.TipoCompetencia",
+              "nativeQueryRef": "Tipo Competencia",
+              "active": true,
+              "displayName": "Tipo Competencia"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "2dcceb136a1084d8ab10",
+  "position": {
+    "x": 1003.3333333333334,
+    "y": 20,
+    "z": 1000,
+    "height": 120,
+    "width": 265,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "gauge",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CumplimientoNotas_% Pendiente"
+                }
+              },
+              "queryRef": "Medidas.CumplimientoNotas_% Pendiente",
+              "nativeQueryRef": "% CARGA DE NOTAS",
+              "displayName": "% CARGA DE NOTAS"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "CumplimientoNotas_% Pendiente"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

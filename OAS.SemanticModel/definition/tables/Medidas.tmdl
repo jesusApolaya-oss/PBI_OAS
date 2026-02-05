@@ -1,0 +1,767 @@
+table Medidas
+	lineageTag: fca272bc-1644-472e-a108-bca62fbe96af
+
+	measure 'CumplimientoNotas_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(CumplimientoNotas),
+			    REMOVEFILTERS(CumplimientoNotas[ESTADO]),
+			    CumplimientoNotas[ESTADO] IN { "CUMPLIO", "PENDIENTE" }
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: CumplimientoNotas
+		lineageTag: 02d4c352-3f03-41e1-b8f6-74d2f85bad4c
+
+	measure 'CumplimientoNotas_Total Cumplio' =
+			
+			CALCULATE(
+			    COUNTROWS(CumplimientoNotas),
+			    CumplimientoNotas[ESTADO] = "CUMPLIO"
+			)
+		displayFolder: CumplimientoNotas
+		lineageTag: dd6b8408-7e17-4230-b946-2f61bda1a846
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CumplimientoNotas_Total Pendiente' = ```
+			
+			CALCULATE(
+			    COUNTROWS(CumplimientoNotas),
+			    CumplimientoNotas[ESTADO] = "PENDIENTE"
+			)
+			
+			```
+		formatString: 0
+		displayFolder: CumplimientoNotas
+		lineageTag: 7616a67e-04ad-493c-9ddc-f4a049c902e8
+
+	measure 'CumplimientoNotas_% Cumplio' =
+			
+			DIVIDE(
+			    [CumplimientoNotas_Total Cumplio],
+			    [CumplimientoNotas_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: CumplimientoNotas
+		lineageTag: 8d398ae7-f258-402c-a69e-011b7268e7ba
+
+	measure 'CumplimientoNotas_% Pendiente' =
+			
+			DIVIDE(
+			    [CumplimientoNotas_Total Pendiente],
+			    [CumplimientoNotas_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: CumplimientoNotas
+		lineageTag: a9a71e76-6ae3-47f8-ab24-e9bf8c704c49
+
+	measure 'Competencias_Total Pendiente' =
+			
+			CALCULATE(
+			    COUNTROWS(Competencias),
+			    Competencias[ESTADO] = "PENDIENTE"
+			)
+		formatString: 0
+		displayFolder: Competencias
+		lineageTag: ba2ff954-6c80-4246-8384-cb8d711f0aec
+
+	measure 'Competencias_Total Cumplio' = ```
+			
+			CALCULATE(
+			    COUNTROWS(Competencias),
+			    Competencias[ESTADO] = "CUMPLIO"
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Competencias
+		lineageTag: d87373a0-3909-4378-9b84-8cb296a76107
+
+	measure 'Competencias_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(Competencias),
+			    REMOVEFILTERS(Competencias[ESTADO]),
+			    Competencias[ESTADO] IN { "CUMPLIO", "PENDIENTE" }
+			)
+		formatString: 0
+		displayFolder: Competencias
+		lineageTag: aaf544f7-96bf-4162-a752-56eeb6884ed7
+
+	measure 'Competencias_% Pendiente' =
+			
+			DIVIDE(
+			    [Competencias_Total Pendiente],
+			    [Competencias_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Competencias
+		lineageTag: affbdaa6-87ab-4546-9705-23378f70b77a
+
+	measure 'Competencias_% Cumplio' =
+			
+			DIVIDE(
+			    [Competencias_Total Cumplio],
+			    [Competencias_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Competencias
+		lineageTag: 1f747b8c-74ff-45cb-8997-bb0755e9f599
+
+	measure 'Materiales_Total A tiempo' =
+			
+			CALCULATE(
+			    COUNTROWS(Materiales),
+			    Materiales[Estado] = "A tiempo"
+			)
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: b91e1512-dacb-4b1e-b1cb-689aa704df27
+
+	measure 'Materiales_Total Conforme' =
+			
+			CALCULATE(
+			    COUNTROWS(Materiales),
+			    Materiales[Estado] = "Conforme"
+			)
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: 0d7ae370-9aef-40ef-8edd-6c6876d94f59
+
+	measure 'Materiales_Total No aplica' =
+			
+			CALCULATE(
+			    COUNTROWS(Materiales),
+			    Materiales[Estado] = "No aplica"
+			)
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: 0985cb30-18e6-4e56-82db-c1027fa535db
+
+	measure 'Materiales_Total Vencida' =
+			
+			CALCULATE(
+			    COUNTROWS(Materiales),
+			    Materiales[Estado] = "Vencida"
+			)
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: f7b578b9-22a0-4580-af87-9820e7827511
+
+	measure 'Materiales_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(Materiales),
+			    REMOVEFILTERS(Materiales[Estado]),
+			    Materiales[Estado] IN { "A tiempo", "Conforme","No aplica", "Vencida" }
+			)
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: bb63e2e3-1732-4e01-91ac-4271d85eb9fe
+
+	measure 'Materiales_Total Avance' = ```
+			
+			[Materiales_Total Conforme]
+			+ [Materiales_Total No aplica]
+			+ [Materiales_Total A tiempo]
+			
+			```
+		formatString: 0
+		displayFolder: Materiales
+		lineageTag: 3d02f82e-6b68-4b5e-845e-88007976a30e
+
+	measure 'Materiales_% Avance' = ```
+			
+			DIVIDE(
+			    [Materiales_Total Avance],
+			    [Materiales_Total Base],
+			    0
+			)
+			
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Materiales
+		lineageTag: 319300e8-6fc2-468a-a44e-c9939885346f
+
+	measure 'RegDelegado_Total A tiempo' =
+			
+			CALCULATE(
+			    COUNTROWS(RegDelegados),
+			    RegDelegados[Estado] = "A tiempo"
+			)
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: b9d1945e-2d7d-4d6a-9c13-bba626a0df93
+
+	measure 'RegDelegado_Total Conforme' =
+			
+			CALCULATE(
+			    COUNTROWS(RegDelegados),
+			    RegDelegados[Estado] = "Conforme"
+			)
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: 55fe6794-f249-4bee-a874-dd0a5bc1a064
+
+	measure 'RegDelegado_Total No aplica' =
+			
+			CALCULATE(
+			    COUNTROWS(RegDelegados),
+			    RegDelegados[Estado] = "No aplica"
+			)
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: da762e13-9e00-4e09-9ac5-d01367e738ea
+
+	measure 'RegDelegado_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(RegDelegados),
+			    REMOVEFILTERS(RegDelegados[ESTADO]),
+			    RegDelegados[Estado] IN { "A tiempo", "Conforme","No aplica","Vencida" }
+			)
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: 80f25fd1-eb57-460b-8537-2bae2dd45512
+
+	measure 'RegDelegado_Total avance' = ```
+			
+			 [RegDelegado_Total A tiempo]+ [RegDelegado_Total No aplica]+[RegDelegado_Total Conforme]
+			```
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: c44301d0-ad3f-4bdb-a2f7-767b5526672a
+
+	measure 'RegDelegado_% Avance' =
+			
+			DIVIDE(
+			    [RegDelegado_Total avance],
+			    [RegDelegado_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: RegDelegados
+		lineageTag: f3c9ad33-6400-4a69-9c13-74677d85c1ce
+
+	measure 'RegDelegados_Total Vencida' =
+			
+			CALCULATE(
+			    COUNTROWS(RegDelegados),
+			    RegDelegados[Estado] = "Vencida"
+			)
+		formatString: 0
+		displayFolder: RegDelegados
+		lineageTag: 976be8af-9d6f-467c-bfc3-ecbfda1c63a4
+
+	measure 'EjeClases_Total A tiempo' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Estado] = "A tiempo"
+			)
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: 3637b00f-bb60-4fd6-aff2-4479f9c4246b
+
+	measure 'RepFeriados_Total Vencida' =
+			
+			CALCULATE(
+			    COUNTROWS(RepFeriados),
+			    RepFeriados[Estado] = "Vencida"
+			)
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: e5ad85b0-e72f-442e-98d5-794a250063e3
+
+	measure 'RepFeriados_Total A tiempo' =
+			
+			CALCULATE(
+			    COUNTROWS(RepFeriados),
+			    RepFeriados[Estado] = "A tiempo"
+			)
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: 9bcf482a-1109-40e1-950a-33accbe86c0c
+
+	measure 'RepFeriados_Total No aplica' =
+			
+			CALCULATE(
+			    COUNTROWS(RepFeriados),
+			    RepFeriados[Estado] = "No aplica"
+			)
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: 5c72af9c-2ff7-41cd-9a34-6fe039e36694
+
+	measure 'RepFeriados_Total Conforme' =
+			
+			CALCULATE(
+			    COUNTROWS(RepFeriados),
+			    RepFeriados[Estado] = "Conforme"
+			)
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: a93df5c6-fb2a-415e-b80e-58e6cfad80c8
+
+	measure 'RepFeriadoo_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(RepFeriados),
+			    REMOVEFILTERS(RepFeriados[Estado]),
+			    RepFeriados[Estado] IN { "A tiempo", "Conforme","No aplica","Vencida" }
+			)
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: 4f64dc76-51da-4359-bbc2-458cc0f36768
+
+	measure 'RepFeriados_Total avance' = ```
+			
+			 [RepFeriados_Total A tiempo]+[RepFeriados_Total Conforme]+[RepFeriados_Total No aplica]
+			```
+		formatString: 0
+		displayFolder: RepFeriado
+		lineageTag: 6cb59ca1-b680-4baf-83a9-a3ff5e6173da
+
+	measure 'RepFeriados_% Avance' =
+			
+			DIVIDE(
+			    [RepFeriados_Total avance],
+			    [RepFeriadoo_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: RepFeriado
+		lineageTag: 06984a66-7634-48d6-bf6a-d09671f6d11e
+
+	measure 'RegAsisEstudiante_Total SI' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Registro asistencia de estudiantes] = "SI"
+			)
+		formatString: 0
+		displayFolder: RegAsisEstudiante
+		lineageTag: 9652ec0f-c987-4a88-bdf8-6de79a3417de
+
+	measure 'RegAsisEstudiante_Total NO' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Registro asistencia de estudiantes] = "NO"
+			)
+		formatString: 0
+		displayFolder: RegAsisEstudiante
+		lineageTag: 265d7544-2d1f-41d9-bc7f-c94862080c69
+
+	measure 'RegAsisEstudiante_Total N.A.' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Registro asistencia de estudiantes] = "N.A."
+			)
+		formatString: 0
+		displayFolder: RegAsisEstudiante
+		lineageTag: 574e514d-41d5-446a-9f68-cb7f2930c091
+
+	measure 'RegAsiEstudiante_Total avance' = ```
+			
+			 [RegAsisEstudiante_Total N.A.]+[RegAsisEstudiante_Total SI]
+			```
+		formatString: 0
+		displayFolder: RegAsisEstudiante
+		lineageTag: 3d9845b2-7879-44b4-bc51-cc7489c0890c
+
+	measure 'RegAsiEstudiante_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Registro asistencia de estudiantes]),
+			    EjeClases[Registro asistencia de estudiantes] IN { "NO", "SI","N.A."}
+			)
+		formatString: 0
+		displayFolder: RegAsisEstudiante
+		lineageTag: 21bd888f-900b-4f3d-abd5-be6cedf46b36
+
+	measure 'RegAsisEstudiante_% Avance' =
+			
+			DIVIDE(
+			    [RegAsiEstudiante_Total avance],
+			    [RegAsiEstudiante_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: RegAsisEstudiante
+		lineageTag: 4e04a53a-22f0-400f-a56b-7ac6b601298a
+
+	measure 'EjeClases_Total No aplica' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Estado] = "No aplica"
+			)
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: 5e2f1e49-50e1-4e16-9363-d509e708e495
+
+	measure 'EjeClases_Total Conforme' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Estado] = "Conforme"
+			)
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: 6135f1db-2591-409c-a1c5-7567ab8e16c3
+
+	measure 'EjeClases_Total Vencida' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Estado] = "Vencida"
+			)
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: 2d27c598-b0b7-47b3-973d-ae8151a89cdf
+
+	measure 'EjeClases_Total avance' =
+			
+			[EjeClases_Total Conforme]+[EjeClases_Total A tiempo]+[EjeClases_Total No aplica]
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: 5859a77c-57f8-455d-9b7d-a1b28aa9d2ba
+
+	measure 'EjeClases_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Estado]),
+			    EjeClases[Estado] IN { "A tiempo", "Conforme","No aplica","Vencida"}
+			)
+		formatString: 0
+		displayFolder: EjeClases
+		lineageTag: edb1023f-ce9d-474e-b126-350c4cbeb9a2
+
+	measure 'EjeClases_% Avance' =
+			
+			DIVIDE(
+			    [EjeClases_Total avance],
+			    [EjeClases_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EjeClases
+		lineageTag: bfd8a83b-180a-4b34-81ef-23c1cfb67c7f
+
+	measure 'RegAsiDocente_Total SI' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Asistencia] = "SI"
+			)
+		formatString: 0
+		displayFolder: RegAsiDocente
+		lineageTag: 663e1376-863e-4333-aa03-ea7e3320443c
+
+	measure 'RegAsiDocente_Total NO' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Asistencia] = "NO"
+			)
+		formatString: 0
+		displayFolder: RegAsiDocente
+		lineageTag: 2daa0ac2-ce79-485e-8907-904407fc1e20
+
+	measure 'RegAsiDocente_Total N.A.' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Asistencia] = "N.A."
+			)
+		formatString: 0
+		displayFolder: RegAsiDocente
+		lineageTag: ccfde035-6878-4678-af6f-b0b9c537032e
+
+	measure 'RegAsiDocente_Total avance' =
+			
+			[RegAsiDocente_Total N.A.]+[RegAsiDocente_Total SI]
+		formatString: 0
+		displayFolder: RegAsiDocente
+		lineageTag: 1d9b129f-cd2e-4fd4-b7dc-fcad5d03dd4b
+
+	measure 'RegAsiDocente_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Asistencia]),
+			    EjeClases[Asistencia] IN { "NO", "SI","N.A."}
+			)
+		formatString: 0
+		displayFolder: RegAsiDocente
+		lineageTag: 56911987-f8ba-4247-b0ff-a2a26d82eb1b
+
+	measure 'RegAsisDocente_% Avance' =
+			
+			DIVIDE(
+			    [RegAsiDocente_Total avance],
+			    [RegAsiDocente_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: RegAsiDocente
+		lineageTag: edaa1d54-a7de-4384-b297-afeafddc0433
+
+	measure 'MarcacionPortal_Total NO' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Marcación en Portal] = "NO"
+			)
+		formatString: 0
+		displayFolder: Marcación en portal
+		lineageTag: 70163758-8283-461d-b01a-adb4b2a34d27
+
+	measure 'MarcacionPortal_Total SI' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Marcación en Portal] = "SI"
+			)
+		formatString: 0
+		displayFolder: Marcación en portal
+		lineageTag: 545f6ae6-e16b-424a-8876-fef56869c965
+
+	measure 'MarcacionPortal_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Marcación en Portal]),
+			    EjeClases[Marcación en Portal] IN { "NO", "SI","N.A."}
+			)
+		formatString: 0
+		displayFolder: Marcación en portal
+		lineageTag: 530c5ab5-e5d2-4552-8329-1103f2f6022d
+
+	measure 'MarcacionPortal_Total avance' = [MarcacionPortal_Total SI] + [MarcacionPortal_Total N.A.]
+		formatString: 0
+		displayFolder: Marcación en portal
+		lineageTag: 171f5c40-6716-4aeb-abaf-216e212280b8
+
+	measure 'MarcacionPortal_Total N.A.' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Marcación en Portal] = "N.A."
+			)
+		formatString: 0
+		displayFolder: Marcación en portal
+		lineageTag: d9672a60-b6bb-4643-8d2b-18eb1a70833c
+
+	measure 'MarcacionPortal_% Avance' =
+			
+			DIVIDE(
+			    [MarcacionPortal_Total avance],
+			    [MarcacionPortal_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Marcación en portal
+		lineageTag: e37df40f-90e5-42fc-a020-91b0814204d7
+
+	measure 'PuntualidadMarcacion_Total Puntual' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Puntualidad de Marcación] = "Puntual"
+			)
+		formatString: 0
+		displayFolder: PuntalidadMarcacion
+		lineageTag: 4e549059-f366-4547-bcd2-c51f09972492
+
+	measure 'PuntualidadMarcacion_Total -' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Puntualidad de Marcación] = "-"
+			)
+		formatString: 0
+		displayFolder: PuntalidadMarcacion
+		lineageTag: 8ad9c6d1-6c8f-4e10-858d-95a36144e2ec
+
+	measure 'PuntualidadMarcacion_Total Tardanza' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Puntualidad de Marcación] = "Tardanza"
+			)
+		formatString: 0
+		displayFolder: PuntalidadMarcacion
+		lineageTag: 083b5510-73f2-4944-bf47-6d9111bfc43c
+
+	measure 'PuntualidadMarcacion_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Puntualidad de Marcación]),
+			    EjeClases[Puntualidad de Marcación] IN { "-", "Puntual","Tardanza"}
+			)
+		formatString: 0
+		displayFolder: PuntalidadMarcacion
+		lineageTag: c2149bec-1998-404c-97da-db396bf1dc38
+
+	measure 'PuntualidadMarcacion_Total Avance' =
+			
+			[PuntualidadMarcacion_Total Puntual]+[PuntualidadMarcacion_Total -]
+		formatString: 0
+		displayFolder: PuntalidadMarcacion
+		lineageTag: 50607878-c28f-4816-a3c1-9a107eba9eba
+
+	measure 'PuntualidadMarcacion_% Avance' =
+			
+			DIVIDE(
+			    [PuntualidadMarcacion_Total Avance],
+			    [PuntualidadMarcacion_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: PuntalidadMarcacion
+		lineageTag: 9a98cebe-c080-4cb4-81a9-939115197790
+
+	measure 'Conexion_Total SI' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Conexión] = "SI"
+			)
+		formatString: 0
+		displayFolder: EjeConexion
+		lineageTag: 6232f45e-1c3d-4f08-92e3-ec7e2bda996e
+
+	measure 'Conexion_Total NO' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Conexión] = "NO"
+			)
+		formatString: 0
+		displayFolder: EjeConexion
+		lineageTag: 4369b874-b5b2-4ae1-9c33-b26091aa7566
+
+	measure 'Conexion_Total N.A.' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Conexión] = "N.A."
+			)
+		formatString: 0
+		displayFolder: EjeConexion
+		lineageTag: d0c171c7-2390-4b86-822c-e858a6efe0a4
+
+	measure 'Conexion_Total Avance' = ```
+			[Conexion_Total SI]+ [Conexion_Total N.A.] 
+			```
+		formatString: 0
+		displayFolder: EjeConexion
+		lineageTag: 46e649aa-f046-4163-a646-9bc8bbb8d15b
+
+	measure 'Conexion_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Conexión]),
+			    EjeClases[Conexión] IN { "NO", "SI","N.A."}
+			)
+		formatString: 0
+		displayFolder: EjeConexion
+		lineageTag: 357a3166-7846-4a4f-8ab0-6f06d2d2c1c4
+
+	measure 'Conexion% Avance' =
+			
+			DIVIDE(
+			    [Conexion_Total Avance],
+			    [Conexion_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: EjeConexion
+		lineageTag: 41008443-05ce-4ad0-a055-f85e541c3a63
+
+	measure 'ClaseReprogramada_Total NO' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Clase reprogramada] = "NO"
+			)
+		formatString: 0
+		displayFolder: ClaseReprogramada
+		lineageTag: a2452c05-ac05-4ee2-b01d-d80d211f7bfe
+
+	measure 'ClaseReprogramada_Total SI' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Clase reprogramada] = "SI"
+			)
+		formatString: 0
+		displayFolder: ClaseReprogramada
+		lineageTag: 6f856a48-d2a7-4fd0-916a-f1e0bfefce60
+
+	measure 'ClaseReprogramada_Total -' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    EjeClases[Clase reprogramada] = "-"
+			)
+		formatString: 0
+		displayFolder: ClaseReprogramada
+		lineageTag: 4282af23-18f3-45fe-ae52-e9feddccda6f
+
+	measure 'ClaseReprogramada_Total Base' =
+			
+			CALCULATE(
+			    COUNTROWS(EjeClases),
+			    REMOVEFILTERS(EjeClases[Clase reprogramada]),
+			    EjeClases[Clase reprogramada] IN { "NO", "SI","-"}
+			)
+		formatString: 0
+		displayFolder: ClaseReprogramada
+		lineageTag: 29338dce-ad05-4523-96bf-27f6dde22f6c
+
+	measure 'ClaseReprogramada_Total avance' = [ClaseReprogramada_Total -]+[ClaseReprogramada_Total SI]
+		formatString: 0
+		displayFolder: ClaseReprogramada
+		lineageTag: 093aa382-6d5f-48ca-b77c-2ca7d516c1cd
+
+	measure 'ClaseReprogramacion% Avance' =
+			
+			DIVIDE(
+			    [ClaseReprogramada_Total avance],
+			    [ClaseReprogramada_Total Base],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: ClaseReprogramada
+		lineageTag: adf2da6e-0116-4fe5-8df6-7bb47b1da835
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 104b963e-a336-48de-a6dc-3e5dbd2b678c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 458b7e1dce1f404e8bafbe6d239c8d1b
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

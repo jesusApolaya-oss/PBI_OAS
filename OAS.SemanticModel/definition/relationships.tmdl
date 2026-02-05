@@ -1,0 +1,64 @@
+relationship 6fb0e834-a0ad-4aad-b952-3aa36f47a692
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CumplimientoNotas.'FECHA LIMITE'
+	toColumn: LocalDateTable_12855a5d-2ea8-4e72-b391-255b4dc9fc8f.Date
+
+relationship 5821215e-2fa7-4821-9347-c58ad449ebd8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CumplimientoNotas.'ÚLT. MODIFICACION'
+	toColumn: LocalDateTable_16523ecf-eb37-4c16-a8f5-d2f5d1444e36.Date
+
+relationship AutoDetected_39d0017e-063b-432b-a098-6f3a878789bb
+	fromColumn: CumplimientoNotas.'Id Sede'
+	toColumn: DimSede.'Id Sede'
+
+relationship AutoDetected_801e1661-9f7a-4058-b1e9-3f5c7975dfb1
+	fromColumn: Competencias.Sede
+	toColumn: DimSede.Sede
+
+relationship AutoDetected_fcba6f51-1a9d-4f6a-9949-c55bb8852628
+	fromColumn: Materiales.'Id Sede'
+	toColumn: DimSede.'Id Sede'
+
+relationship AutoDetected_c2904dc0-d778-40b8-af9c-a69d34931a73
+	fromColumn: RegDelegados.'Id Sede'
+	toColumn: DimSede.'Id Sede'
+
+relationship e513d307-6628-4fca-9dc6-cbb810b60821
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EjeClases.Portal
+	toColumn: LocalDateTable_03bd1f1d-cb67-4a7a-936f-26d932e3ec87.Date
+
+relationship 1e644d38-d858-4338-bc45-aa01051ca687
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EjeClases.Fecha
+	toColumn: LocalDateTable_f16c9414-5c1b-4afe-a74a-e31f775fd407.Date
+
+relationship b21f74d1-5484-44ea-94f7-c6d4b9e4de6b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EjeClases.'Fecha de reprogramación'
+	toColumn: LocalDateTable_6181c751-1e55-4211-b951-78ea994daf83.Date
+
+relationship 8c58500e-2602-45b2-9f53-fe22c4c24906
+	joinOnDateBehavior: datePartOnly
+	fromColumn: EjeClases.'Plazo para registro de solicitud'
+	toColumn: LocalDateTable_4a568d56-5a10-46b0-8a2f-ae61719088c6.Date
+
+relationship AutoDetected_7296b049-bf54-4436-b856-ecd09feca4fe
+	fromColumn: EjeClases.'Id Sede'
+	toColumn: DimSede.'Id Sede'
+
+relationship fb45d419-f28b-472c-a8aa-8246cb983bc3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RepFeriados.INICIO
+	toColumn: LocalDateTable_a38e5e3d-0825-41cc-abff-f885dc87762e.Date
+
+relationship b8aecf2c-6363-474d-aa3d-d019082abbac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: RepFeriados.Fecha
+	toColumn: LocalDateTable_fdd03366-9a23-4538-a328-8e3c770b0608.Date
+
+relationship AutoDetected_662373fa-6045-4e9e-8816-3c545a82a71b
+	fromColumn: RepFeriados.'Id Sede'
+	toColumn: DimSede.'Id Sede'
+

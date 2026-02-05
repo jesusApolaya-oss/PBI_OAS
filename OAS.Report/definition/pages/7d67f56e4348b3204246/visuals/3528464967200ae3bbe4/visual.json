@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3528464967200ae3bbe4",
+  "position": {
+    "x": 453.75,
+    "y": 166.25,
+    "z": 8000,
+    "height": 70,
+    "width": 212.5,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "EVALUACION"
+                }
+              },
+              "queryRef": "CumplimientoNotas.EVALUACION",
+              "nativeQueryRef": "EVALUACION",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

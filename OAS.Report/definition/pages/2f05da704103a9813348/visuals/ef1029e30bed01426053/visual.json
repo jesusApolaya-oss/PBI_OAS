@@ -1,0 +1,280 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "ef1029e30bed01426053",
+  "position": {
+    "x": 18.571428571428573,
+    "y": 864.28571428571433,
+    "z": 7000,
+    "height": 564.28571428571433,
+    "width": 1230,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSede"
+                    }
+                  },
+                  "Property": "Sede"
+                }
+              },
+              "queryRef": "DimSede.Sede",
+              "nativeQueryRef": "Sede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "FACULTAD"
+                }
+              },
+              "queryRef": "Competencias.FACULTAD",
+              "nativeQueryRef": "FACULTAD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CARRERA"
+                }
+              },
+              "queryRef": "Competencias.CARRERA",
+              "nativeQueryRef": "CARRERA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CLASE"
+                }
+              },
+              "queryRef": "Competencias.CLASE",
+              "nativeQueryRef": "CLASE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "DOCENTE"
+                }
+              },
+              "queryRef": "Competencias.DOCENTE",
+              "nativeQueryRef": "DOCENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CANTIDAD EVALUADOS"
+                }
+              },
+              "queryRef": "Sum(Competencias.CANTIDAD EVALUADOS)",
+              "nativeQueryRef": "CANTIDAD EVALUADOS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CANTIDAD INHABILITADOS"
+                }
+              },
+              "queryRef": "Sum(Competencias.CANTIDAD INHABILITADOS)",
+              "nativeQueryRef": "CANTIDAD INHABILITADOS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CANTIDAD PENDIENTES"
+                }
+              },
+              "queryRef": "Sum(Competencias.CANTIDAD PENDIENTES)",
+              "nativeQueryRef": "CANTIDAD PENDIENTES"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "CANTIDAD RETIR ADOS"
+                }
+              },
+              "queryRef": "Sum(Competencias.CANTIDAD RETIR ADOS)",
+              "nativeQueryRef": "CANTIDAD RETIR ADOS"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "ESTADO"
+                }
+              },
+              "queryRef": "Competencias.ESTADO",
+              "nativeQueryRef": "ESTADO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Competencias"
+                    }
+                  },
+                  "Property": "FECHA PRIMERA EVIDENCIA"
+                }
+              },
+              "queryRef": "Competencias.FECHA PRIMERA EVIDENCIA",
+              "nativeQueryRef": "FECHA PRIMERA EVIDENCIA"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "Competencias"
+                                        }
+                                      },
+                                      "Property": "ESTADO"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'PENDIENTE'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E74C3C'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "Competencias"
+                                        }
+                                      },
+                                      "Property": "ESTADO"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'CUMPLIO'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#2ECC71'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Competencias.ESTADO"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "7d67f56e4348b3204246",
+  "displayName": "Notas",
+  "displayOption": "FitToPage",
+  "height": 1440,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d0d9590ea07b17d30de1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSede"
+              }
+            },
+            "Property": "Sede"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimSede",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Sede"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Remoto'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "bb7343354211371c5088",
+      "target": "e0f2dd486b206c288b15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "c47fafe76d76aa500d2e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "258ab91ec3a8cb980b09",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "3528464967200ae3bbe4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "4f8e2f6a9e7dd0946ee0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "7c70badcb0d00e0deaca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "2dcceb136a1084d8ab10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "0fc6517965dc310d162c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "aea9483806b7a52eebcb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "bb7343354211371c5088",
+      "target": "28d2c8cfccc603617b6e",
+      "type": "NoFilter"
+    }
+  ]
+}

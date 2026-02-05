@@ -1,0 +1,41 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Competencias
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Conex","CumplimientoNotas","DimSede","ComGeneral","ComEspecifica","Competencias","Materiales","RegDelegados","EjeClases","RepFeriados"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_28faf06c-aa84-4dff-b4fc-a734659f6044
+ref table CumplimientoNotas
+ref table LocalDateTable_12855a5d-2ea8-4e72-b391-255b4dc9fc8f
+ref table LocalDateTable_16523ecf-eb37-4c16-a8f5-d2f5d1444e36
+ref table Medidas
+ref table Dashboard
+ref table DimSede
+ref table 'Filtro Nota por tipo de evaluación'
+ref table 'Filtro cantidad nota'
+ref table Competencias
+ref table Materiales
+ref table RegDelegados
+ref table EjeClases
+ref table LocalDateTable_03bd1f1d-cb67-4a7a-936f-26d932e3ec87
+ref table LocalDateTable_f16c9414-5c1b-4afe-a74a-e31f775fd407
+ref table LocalDateTable_6181c751-1e55-4211-b951-78ea994daf83
+ref table LocalDateTable_4a568d56-5a10-46b0-8a2f-ae61719088c6
+ref table RepFeriados
+ref table LocalDateTable_a38e5e3d-0825-41cc-abff-f885dc87762e
+ref table LocalDateTable_fdd03366-9a23-4538-a328-8e3c770b0608
+
+ref cultureInfo es-PE
+

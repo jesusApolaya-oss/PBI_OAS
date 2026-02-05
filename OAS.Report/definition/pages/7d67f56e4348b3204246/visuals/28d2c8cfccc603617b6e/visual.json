@@ -1,0 +1,352 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "28d2c8cfccc603617b6e",
+  "position": {
+    "x": 45,
+    "y": 1000,
+    "z": 10000,
+    "height": 423.75,
+    "width": 1198.75,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimSede"
+                    }
+                  },
+                  "Property": "Sede"
+                }
+              },
+              "queryRef": "DimSede.Sede",
+              "nativeQueryRef": "Sede"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "FACULTAD"
+                }
+              },
+              "queryRef": "CumplimientoNotas.FACULTAD",
+              "nativeQueryRef": "FACULTAD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "CARRERA"
+                }
+              },
+              "queryRef": "CumplimientoNotas.CARRERA",
+              "nativeQueryRef": "CARRERA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "DOCENTE"
+                }
+              },
+              "queryRef": "CumplimientoNotas.DOCENTE",
+              "nativeQueryRef": "DOCENTE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "PROGRAMA"
+                }
+              },
+              "queryRef": "CumplimientoNotas.PROGRAMA",
+              "nativeQueryRef": "PROGRAMA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "NRC"
+                }
+              },
+              "queryRef": "Sum(CumplimientoNotas.NRC)",
+              "nativeQueryRef": "NRC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "TIPO CLASE"
+                }
+              },
+              "queryRef": "CumplimientoNotas.TIPO CLASE",
+              "nativeQueryRef": "TIPO CLASE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "CURSO"
+                }
+              },
+              "queryRef": "CumplimientoNotas.CURSO",
+              "nativeQueryRef": "CURSO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "EVALUACION"
+                }
+              },
+              "queryRef": "CumplimientoNotas.EVALUACION",
+              "nativeQueryRef": "EVALUACION"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "ESTADO"
+                }
+              },
+              "queryRef": "CumplimientoNotas.ESTADO",
+              "nativeQueryRef": "ESTADO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "CUMPLIMIENTO"
+                }
+              },
+              "queryRef": "Sum(CumplimientoNotas.CUMPLIMIENTO)",
+              "nativeQueryRef": "CUMPLIMIENTO"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "FECHA LIMITE"
+                }
+              },
+              "queryRef": "CumplimientoNotas.FECHA LIMITE",
+              "nativeQueryRef": "FECHA LIMITE"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CumplimientoNotas"
+                    }
+                  },
+                  "Property": "CANTIDAD DE NOTAS REGISTRADAS"
+                }
+              },
+              "queryRef": "Sum(CumplimientoNotas.CANTIDAD DE NOTAS REGISTRADAS)",
+              "nativeQueryRef": "CANTIDAD DE NOTAS REGISTRADAS"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "248.14284898651206D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(CumplimientoNotas.CANTIDAD DE NOTAS REGISTRADAS)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.95415978448946D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CumplimientoNotas.FACULTAD"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "169.49999960025633D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "CumplimientoNotas.CARRERA"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "CumplimientoNotas"
+                                        }
+                                      },
+                                      "Property": "ESTADO"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'CUMPLIO'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#2ECC71'"
+                            }
+                          }
+                        },
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Aggregation": {
+                                  "Expression": {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "CumplimientoNotas"
+                                        }
+                                      },
+                                      "Property": "ESTADO"
+                                    }
+                                  },
+                                  "Function": 3
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "'PENDIENTE'"
+                                }
+                              }
+                            },
+                            "Annotations": {
+                              "PowerBI.SQExprEvaluationKind": 1,
+                              "PowerBI.SQExprTextOperatorOption": 2
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E74C3C'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "CumplimientoNotas.ESTADO"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

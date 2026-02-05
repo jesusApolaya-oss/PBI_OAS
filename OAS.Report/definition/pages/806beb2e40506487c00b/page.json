@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "806beb2e40506487c00b",
+  "displayName": "Ejecución de clases",
+  "displayOption": "ActualSize",
+  "height": 1999,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b998a494c4d96c79027b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSede"
+              }
+            },
+            "Property": "Sede"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimSede",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Sede"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Remoto'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "16fc29c4347b040ead54",
+      "target": "0a9124d3ba6ecc54b007",
+      "type": "NoFilter"
+    },
+    {
+      "source": "16fc29c4347b040ead54",
+      "target": "9e64d065c5a05801b429",
+      "type": "NoFilter"
+    },
+    {
+      "source": "16fc29c4347b040ead54",
+      "target": "2e4a107019600e6b0d02",
+      "type": "NoFilter"
+    },
+    {
+      "source": "16fc29c4347b040ead54",
+      "target": "c1e0ae5f757d12965c89",
+      "type": "NoFilter"
+    },
+    {
+      "source": "16fc29c4347b040ead54",
+      "target": "2b4a06860ad00c700dd8",
+      "type": "NoFilter"
+    }
+  ]
+}

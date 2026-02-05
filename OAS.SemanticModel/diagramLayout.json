@@ -1,0 +1,168 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 127,
+            "y": 0
+          },
+          "nodeIndex": "CumplimientoNotas",
+          "nodeLineageTag": "367cdffc-18fc-49ff-868e-2acddbfe8c99",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 342.66666666666663
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "fca272bc-1644-472e-a108-bca62fbe96af",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 9,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 424
+          },
+          "nodeIndex": "Dashboard",
+          "nodeLineageTag": "292e9337-e624-465d-ba89-1f1abb56793d",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 8,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 478,
+            "y": 32
+          },
+          "nodeIndex": "DimSede",
+          "nodeLineageTag": "aa935e4e-1a82-4b3c-8f62-ea71c9edfd22",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 535.33333333333337
+          },
+          "nodeIndex": "Filtro Nota por tipo de evaluación",
+          "nodeLineageTag": "5b8bd44a-7411-429a-a0ea-8330d86a5ed4",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 2,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 620.33333333333337
+          },
+          "nodeIndex": "Filtro cantidad nota",
+          "nodeLineageTag": "f3033add-f839-4af8-983e-2a1816bde0bd",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 3,
+          "expandedHeight": 152
+        },
+        {
+          "location": {
+            "x": 860.3333282470702,
+            "y": 0
+          },
+          "nodeIndex": "Competencias",
+          "nodeLineageTag": "34e50d7c-953c-46aa-83f8-e4fdcd18ac6d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 470.99999491373683,
+            "y": 287.83333333333337
+          },
+          "nodeIndex": "Materiales",
+          "nodeLineageTag": "a39c37ba-a003-49df-92c8-c6561d2d9e63",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 839.3333282470702,
+            "y": 321.16666666666669
+          },
+          "nodeIndex": "RegDelegados",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 595.99999491373671,
+            "y": 707.83333333333337
+          },
+          "nodeIndex": "EjeClases",
+          "nodeLineageTag": "fefc5eac-efd1-42d4-8a2a-1ccb1655bf6f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 260.66665140787745,
+            "y": 712.83333333333348
+          },
+          "nodeIndex": "RepFeriados",
+          "nodeLineageTag": "cb3f5a69-9d13-491b-89e4-ea27da8d0590",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

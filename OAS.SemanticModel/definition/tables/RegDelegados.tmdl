@@ -1,0 +1,156 @@
+table RegDelegados
+	lineageTag: e1a0be8b-4d6a-4eab-84d7-be8887bba01d
+
+	column N°
+		dataType: int64
+		formatString: 0
+		lineageTag: 24c84759-f6c9-4445-b9fe-fc0db1dfde6c
+		summarizeBy: sum
+		sourceColumn: N°
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciclo
+		dataType: string
+		lineageTag: b6916411-ca30-4b90-897b-1f6a80502b5c
+		summarizeBy: none
+		sourceColumn: Ciclo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: ccfcb2b5-9eb0-43d3-a71d-f1316263866d
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campus
+		dataType: string
+		lineageTag: bfee53db-cc66-4b91-b91a-b08bfcc4c7cb
+		summarizeBy: none
+		sourceColumn: Campus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d853877-a996-41ec-9d03-3d473e359bc0
+		summarizeBy: sum
+		sourceColumn: Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Carrera
+		dataType: string
+		lineageTag: 67e8559b-361c-48db-b294-d5b330f4b6c8
+		summarizeBy: none
+		sourceColumn: Carrera
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facultad
+		dataType: string
+		lineageTag: 97e3539c-e01b-409a-b965-ef9cbdf37690
+		summarizeBy: none
+		sourceColumn: Facultad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modalidad de curso'
+		dataType: string
+		lineageTag: 0a89bd3c-2267-4f63-9ef7-af07dfc8900b
+		summarizeBy: none
+		sourceColumn: Modalidad de curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código de curso'
+		dataType: string
+		lineageTag: 77ec86b1-a166-46a5-948c-a35b52f7ac1c
+		summarizeBy: none
+		sourceColumn: Código de curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del curso'
+		dataType: string
+		lineageTag: 7a53fd16-36f5-4da2-8d56-e41ccc8d1fc3
+		summarizeBy: none
+		sourceColumn: Nombre del curso
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lista cruzada/Nrc'
+		dataType: string
+		lineageTag: ddd078b7-7e79-4557-b460-547e7d3d28f8
+		summarizeBy: none
+		sourceColumn: Lista cruzada/Nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nrc
+		dataType: int64
+		formatString: 0
+		lineageTag: ee3d29c1-9db4-4c53-a3b3-12caca601303
+		summarizeBy: sum
+		sourceColumn: Nrc
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Banner'
+		dataType: string
+		lineageTag: d9f2c2c5-0acd-482b-908d-5d173569f38c
+		summarizeBy: none
+		sourceColumn: Código Banner
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Peoplesoft'
+		dataType: string
+		lineageTag: 197cf44e-1a17-47e8-94ae-2814316604fc
+		summarizeBy: none
+		sourceColumn: Código Peoplesoft
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre del docente'
+		dataType: string
+		lineageTag: 46b4d5b8-a2c5-4562-897e-917d552da0bd
+		summarizeBy: none
+		sourceColumn: Nombre del docente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: d1433707-b22e-4b20-afd3-bd8eaadcea48
+		summarizeBy: none
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RegDelegados = m
+		mode: import
+		source =
+				let
+				    Origen = Conex,
+				    #"Reporte de delegados xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/" = Origen{[Name="Reporte de delegados.xlsx",#"Folder Path"="https://educorpperu.sharepoint.com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"]}[Content],
+				    #"Libro de Excel importado" = Excel.Workbook(#"Reporte de delegados xlsx_https://educorpperu sharepoint com/sites/OPERACIONESACADMICAS_izhusr/Documentos compartidos/Reportes/Dirección de Operaciones Académicas/"),
+				    #"Base total_Sheet" = #"Libro de Excel importado"{[Item="Base total",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(#"Base total_Sheet", [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"N°", Int64.Type}, {"Ciclo", type text}, {"Estado", type text}, {"Campus", type text}, {"Periodo", Int64.Type}, {"Carrera", type text}, {"Facultad", type text}, {"Modalidad de curso", type text}, {"Código de curso", type text}, {"Nombre del curso", type text}, {"Lista cruzada/Nrc", type text}, {"Nrc", Int64.Type}, {"Código Banner", type text}, {"Código Peoplesoft", type text}, {"Nombre del docente", type text}, {"Correo docente", type text}, {"Correo corporativo", type text}, {"Correo jefe inmediato", type text}, {"Comunicación #(lf)08/01/26", type text}, {"Comunicación #(lf)14/01/26", type text}}),
+				    #"Otras columnas quitadas" = Table.SelectColumns(#"Tipo cambiado",{"N°", "Ciclo", "Estado", "Campus", "Periodo", "Carrera", "Facultad", "Modalidad de curso", "Código de curso", "Nombre del curso", "Lista cruzada/Nrc", "Nrc", "Código Banner", "Código Peoplesoft", "Nombre del docente"}),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Otras columnas quitadas", {"Campus"}, DimSede, {"Sede"}, "DimSede", JoinKind.LeftOuter),
+				    #"Se expandió DimSede" = Table.ExpandTableColumn(#"Consultas combinadas", "DimSede", {"Id Sede"}, {"Id Sede"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Se expandió DimSede", each ([Campus] <> null and [Campus] <> "Virtual" and [Campus] <> "Wa-cad"))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

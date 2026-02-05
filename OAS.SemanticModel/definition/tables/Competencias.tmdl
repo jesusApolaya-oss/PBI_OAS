@@ -1,0 +1,264 @@
+table Competencias
+	lineageTag: 34e50d7c-953c-46aa-83f8-e4fdcd18ac6d
+
+	column COMPETENCIA
+		dataType: string
+		lineageTag: b604a2c4-1850-4838-8a3e-c31dcd6f9f45
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEMESTRE
+		dataType: string
+		lineageTag: 3488acee-3d23-42ff-9909-e0372d3a542f
+		summarizeBy: none
+		sourceColumn: SEMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE
+		dataType: string
+		lineageTag: e29cd9ed-243b-44fc-8380-1c30a0a7fa8c
+		summarizeBy: none
+		sourceColumn: CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CURSO
+		dataType: string
+		lineageTag: b8655124-6dac-4092-9d3e-f5c72757eab2
+		summarizeBy: none
+		sourceColumn: CURSO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCENTE
+		dataType: string
+		lineageTag: 6f201a2d-f804-4f08-aae5-1aa803f0541e
+		summarizeBy: none
+		sourceColumn: DOCENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COD. DOCENTE'
+		dataType: string
+		lineageTag: 98d26e05-8b19-4970-929c-211476a21c1c
+		summarizeBy: none
+		sourceColumn: COD. DOCENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARRERA
+		dataType: string
+		lineageTag: 5d0383f9-7d84-42b0-bd27-4b0cb47cd7b8
+		summarizeBy: none
+		sourceColumn: CARRERA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FACULTAD
+		dataType: string
+		lineageTag: c2e12ec4-dad3-4ddd-a97c-85bba118c8ca
+		summarizeBy: none
+		sourceColumn: FACULTAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPUS
+		dataType: string
+		lineageTag: f7ae2d85-16b9-484a-9fb7-01d45114c508
+		summarizeBy: none
+		sourceColumn: CAMPUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PROMEDIO DE LA COMPETENCIA'
+		dataType: double
+		lineageTag: 75dd0903-451b-47a9-a84f-5be389d7a015
+		summarizeBy: sum
+		sourceColumn: PROMEDIO DE LA COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'PORCENTAJE AVANCE'
+		dataType: double
+		lineageTag: 3f8ced60-1486-448e-ac23-bcf957575d5d
+		summarizeBy: sum
+		sourceColumn: PORCENTAJE AVANCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CANTIDAD EVALUADOS'
+		dataType: double
+		lineageTag: f670861c-dad5-4418-8205-b89102b927c1
+		summarizeBy: sum
+		sourceColumn: CANTIDAD EVALUADOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CANTIDAD PENDIENTES'
+		dataType: double
+		lineageTag: 50d3d157-b389-41aa-a5d8-644232e91992
+		summarizeBy: sum
+		sourceColumn: CANTIDAD PENDIENTES
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TOTAL MATRICULADOS'
+		dataType: double
+		lineageTag: f1a9ca34-d97e-4af2-ad2c-99027b022a39
+		summarizeBy: sum
+		sourceColumn: TOTAL MATRICULADOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CANTIDAD RETIR ADOS'
+		dataType: double
+		lineageTag: 4a205cd4-c736-4ee2-90fe-f334e98ea2b3
+		summarizeBy: sum
+		sourceColumn: CANTIDAD RETIR ADOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CANTIDAD INHABILITADOS'
+		dataType: double
+		lineageTag: 624d6440-5450-44fb-b668-02c6655c9a06
+		summarizeBy: sum
+		sourceColumn: CANTIDAD INHABILITADOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EVIDENCIA
+		dataType: string
+		lineageTag: 83ba5d64-b12d-43ad-8edf-9f4d99f1ab1e
+		summarizeBy: none
+		sourceColumn: EVIDENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MOMENTOS DE EVALUACION'
+		dataType: string
+		lineageTag: 8a5bc2b2-2abc-48c1-bc98-ca5cedbc02f7
+		summarizeBy: none
+		sourceColumn: MOMENTOS DE EVALUACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA PRIMERA EVIDENCIA'
+		dataType: string
+		lineageTag: ad0beeeb-26f6-48c7-95f9-fbc16303dd92
+		summarizeBy: none
+		sourceColumn: FECHA PRIMERA EVIDENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoCompetencia
+		dataType: string
+		lineageTag: a1126512-7451-44d3-9ae3-fad562a17a1b
+		summarizeBy: none
+		sourceColumn: TipoCompetencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODULO
+		dataType: string
+		lineageTag: 19a1ba25-f802-4995-80a9-9b615d78ef43
+		summarizeBy: none
+		sourceColumn: MODULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sede
+		dataType: string
+		lineageTag: 3cddd4df-97b7-499d-910d-0f1fb2557836
+		summarizeBy: none
+		sourceColumn: Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Id Sede'
+		dataType: int64
+		formatString: 0
+		lineageTag: eff90148-f02f-4f1e-bfba-fbe4f2a7d1f4
+		summarizeBy: sum
+		sourceColumn: Id Sede
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO =
+			
+			IF(
+			    Competencias[PORCENTAJE AVANCE] = 100,
+			    "CUMPLIO",
+			    "PENDIENTE"
+			)
+		lineageTag: 4f38ae03-b14b-4c0e-b42a-42311bca0a69
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column NRC = ```
+			
+			VALUE(
+			    MID(
+			        Competencias[CLASE],
+			        7,
+			        6
+			    )
+			)
+			
+			```
+		lineageTag: 2db4a111-f5fd-472a-a37c-af361b3a944f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Competencias = m
+		mode: import
+		queryGroup: Competencias
+		source =
+				let
+				    Origen = Table.Combine({ComGeneral, ComEspecifica}),
+				    AgregarSede = Table.AddColumn(
+				        Origen,
+				        "Sede",
+				        each
+				            if [CAMPUS] = "BANNER - Lima Los Olivos" then "Los Olivos"
+				            else if [CAMPUS] = "BANNER - Trujillo El Molino" then "Trujillo"
+				            else if [CAMPUS] = "BANNER - Lima Breña" then "Breña"
+				            else if [CAMPUS] = "BANNER - Cajamarca" then "Cajamarca"
+				            else if [CAMPUS] = "BANNER - Lima Comas" then "Comas"
+				            else if [CAMPUS] = "Remoto" then "Remoto"
+				            else if [CAMPUS] = "BANNER - Lima San Juan de Lurigancho" then "San Juan"
+				            else if [CAMPUS] = "BANNER - Lima Chorrillos" then "Chorrillos"
+				            else if [CAMPUS] = "BANNER - Trujillo San Isidro" then "Trujillo"
+				            else null,
+				        type text
+				    ),
+				    #"Consultas combinadas" = Table.NestedJoin(AgregarSede, {"Sede"}, DimSede, {"Sede"}, "DimSede", JoinKind.LeftOuter),
+				    #"Se expandió DimSede" = Table.ExpandTableColumn(#"Consultas combinadas", "DimSede", {"Id Sede"}, {"Id Sede"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Se expandió DimSede", each ([CAMPUS] <> "BANNER - Virtual"))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

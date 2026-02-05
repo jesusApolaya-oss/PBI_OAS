@@ -1,0 +1,50 @@
+table 'Filtro cantidad nota'
+	isHidden
+	lineageTag: f3033add-f839-4af8-983e-2a1816bde0bd
+
+	column 'Filtro cantidad nota'
+		isHidden
+		lineageTag: 6aa8f88b-2571-4bda-923d-4892cd4bb93e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Filtro cantidad nota Orden'
+
+		relatedColumnDetails
+			groupByColumn: 'Filtro cantidad nota Campos'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro cantidad nota Campos'
+		isHidden
+		lineageTag: 8c9d4f9e-47c1-4b87-980c-448753ead5c8
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Filtro cantidad nota Orden'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filtro cantidad nota Orden'
+		isHidden
+		formatString: 0
+		lineageTag: 2a2a17a5-47ee-4f4d-b219-d0320a2aab6c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Filtro cantidad nota' = calculated
+		mode: import
+		source =
+				{
+				    ("SEDE", NAMEOF('DimSede'[Sede]), 0),
+				    ("EVALUACION", NAMEOF('CumplimientoNotas'[EVALUACION]), 1)
+				}
+
+	annotation PBI_Id = be540bdd061a482cb268c8e4c674b1d2
+

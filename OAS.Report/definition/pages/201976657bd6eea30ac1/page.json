@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "201976657bd6eea30ac1",
+  "displayName": "Delegados",
+  "displayOption": "ActualSize",
+  "height": 1440,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "b998a494c4d96c79027b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimSede"
+              }
+            },
+            "Property": "Sede"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimSede",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "Sede"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Remoto'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "aa1ec7e47619b029a07c",
+      "target": "b06ecf658e82072a7cab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa1ec7e47619b029a07c",
+      "target": "1c2b9f45b01b07065c03",
+      "type": "NoFilter"
+    },
+    {
+      "source": "aa1ec7e47619b029a07c",
+      "target": "20213ee4a8a0c69b1c0e",
+      "type": "NoFilter"
+    }
+  ]
+}
